@@ -54,11 +54,11 @@ public class ArrayPractice {
 
         Map<Integer, Integer> mpp = new HashMap<>();
 
-        for (int i = 0; i < nums.length; i++) {
-            if (mpp.containsKey(nums[i])) {
-                mpp.put(nums[i], mpp.get(nums[i]) + 1);
+        for (int num : nums) {
+            if (mpp.containsKey(num)) {
+                mpp.put(num, mpp.get(num) + 1);
             } else {
-                mpp.put(nums[i], 1);
+                mpp.put(num, 1);
             }
         }
 
@@ -70,6 +70,21 @@ public class ArrayPractice {
         return 0;
     }
 
+    //second largest element in array
+    public static int secondLargest(int[] arr) {
+        int largest = arr[0];
+        int secondLargest = 0;
+
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > largest) {
+                secondLargest = largest;
+                largest = arr[i];
+            }
+        }
+        return Math.min(secondLargest, largest);
+    }
+
+
     public static void main(String[] args) {
         int[][] matrix = {{1, 2, 3, 4},
                 {5, 6, 7, 8},
@@ -78,6 +93,13 @@ public class ArrayPractice {
 
         //ctrl + alt + v
         List<Integer> integerList = printMatrixInSpiral(matrix);
-        System.out.println(integerList);
+        //System.out.println(integerList);
+
+        int[] arr = {1, 2, 3, 5, 7, 2};
+        System.out.println(secondLargest(arr));
+        String text = """
+                hello world
+                java is a powerful language
+                """;
     }
 }

@@ -1,10 +1,13 @@
 package io.java.practice;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+@Slf4j
 public class StreamsPractice {
 
 
@@ -190,6 +193,127 @@ public class StreamsPractice {
         Map<String, Double> collect5 = departmentList.stream()
                 .collect(Collectors.groupingBy(Department::getDepartment,
                         Collectors.averagingDouble(Department::getSalary)));
-        System.out.println(collect5);
+        //System.out.println(collect5);
+
+        List<Department> collect6 = departmentList.stream()
+                .sorted(Comparator.comparing(Department::getName))
+                .collect(Collectors.toList());
+        //System.out.println(collect6);
+
+        List<TransactionsDto> transactionsDtoList = Arrays.asList(
+                new TransactionsDto(001, 3454),
+                new TransactionsDto(002, 45456),
+                new TransactionsDto(002, 56465),
+                new TransactionsDto(001, 4854)
+        );
+
+        Map<Integer, List<TransactionsDto>> collect7 = transactionsDtoList.stream()
+                .collect(Collectors.groupingBy(TransactionsDto::getUserId));
+        //System.out.println(collect7);
+
+        Map<String, Optional<Department>> collect8 = departmentList.stream()
+                .collect(Collectors.groupingBy(Department::getDepartment,
+                        Collectors.maxBy(Comparator.comparing(Department::getSalary))));
+        //System.out.println(collect8);
+
+        List<Map.Entry<String, Long>> collect9 = departmentList.stream()
+                .collect(Collectors.groupingBy(Department::getDepartment,
+                        Collectors.counting()))
+                .entrySet().stream().filter(map -> map.getValue() > 2)
+                .collect(Collectors.toList());
+
+        //System.out.println(collect9);
+        //System.out.println(collect10);
+
+        Map.Entry<String, Double> stringDoubleEntry = departmentList.stream()
+                .collect(Collectors.groupingBy(Department::getDepartment,
+                        Collectors.averagingDouble(Department::getSalary)))
+                .entrySet().stream()
+                .max(Map.Entry.comparingByValue())
+                .orElseThrow();
+        //System.out.println(stringDoubleEntry);
+
+        //most frequent character in string
+        String inputs = "banana";
+        Map.Entry<Character, Long> characterLongEntry = inputs.chars()
+                .mapToObj(c -> (char) c)
+                .collect(Collectors.groupingBy(Function.identity(),
+                        Collectors.counting()))
+                .entrySet()
+                .stream()
+                .max(Map.Entry.comparingByValue())
+                .orElseThrow();
+        //System.out.println(characterLongEntry);
+
+        //first non repeating character in strnig
+        String inputss = "swiss";
+        Map.Entry<Character, Long> characterLongEntry1 = inputss.chars()
+                .mapToObj(c -> (char) c)
+                .collect(Collectors.groupingBy(Function.identity(),
+                        LinkedHashMap::new,
+                        Collectors.counting()))
+                .entrySet()
+                .stream()
+                .filter(map -> map.getValue() == 1)
+                .findFirst()
+                .orElseThrow();
+        //System.out.println(characterLongEntry1);
+
+        //second unique element
+        List<Integer> numbers = Arrays.asList(11, 16, 8, 16, 27, 8, 11, 24, 27, 5);
+        Integer i1 = numbers.stream()
+                .distinct()
+                .skip(1)
+                .findFirst()
+                .orElseThrow();
+
+        List<String> wordsList = Arrays.asList("apple", "banana", "elephant", "orange", "umbrella", "cat");
+//        String aeiou1 = wordsList.stream()
+//                .filter(str -> str.matches("aeiou"))
+//                .max(Comparator.comparingInt(String::length))
+//                .orElseThrow();
+//
+//        System.out.println(aeiou1);
+
+        List<Integer> numbersList = Arrays.asList(10, 15, 20, 25, 30, 35, 40);
+        Map<Boolean, List<Integer>> collect10 = numbersList.stream()
+                .collect(Collectors.groupingBy(num -> num % 2 == 0));
+
+        List<String> wordsList1 = Arrays.asList("apple", "banana", "apricot", "blueberry", "cherry", "avocado");
+        Map<Character, List<String>> collect11 = wordsList1.stream()
+                .collect(Collectors.groupingBy(
+                        word -> word.charAt(0)
+                ));
+        System.out.println(collect11);
+
+        employees.stream()
+                .filter(emp -> emp.getSalary() > 20000)
+                .mapToDouble(EmployeeDto::getSalary)
+                .average()
+                .orElse(0.0);
+
+        List<Integer> numbers11 = Arrays.asList(5, 2, 8, 3, 2, 6, 8, 4, 10);
+        numbers11.stream()
+                .filter(num -> num % 2 == 0)
+                .sorted()
+                .distinct()
+                .map(String::valueOf)
+                .collect(Collectors.joining(","));
+
+        List<String> wordssds = Arrays.asList("java", "stream", "api", "filter", "map", "collect");
+        wordssds.stream()
+                .filter(str -> str.length() < 4)
+                .map(String::toUpperCase)
+                .collect(Collectors.toSet());
+
+        List<Integer> numbers12 = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+        int sum = numbers12.stream()
+                .filter(num -> num % 2 != 0)
+                .mapToInt(num -> num * num)
+                .sum();
+
+
+
+
     }
 }

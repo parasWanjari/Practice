@@ -61,7 +61,7 @@ public class StringPractice {
         return false;
     }
 
-    public static boolean longestSubstring(String str) {
+    public static void longestSubstring(String str) {
         Set<Character> characterSet = new HashSet<>();
         int left = 0, max = 0;
 
@@ -74,7 +74,6 @@ public class StringPractice {
             max = Math.max(max, right - left + 1);
         }
         System.out.println(max);
-        return false;
     }
 
     public static void main(String[] args) {

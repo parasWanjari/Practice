@@ -2,7 +2,7 @@ package io.java.practice.DSAPractice;
 
 public class MixedProblems {
 
-    public static int countOccurence(String str, char ch) {
+    public static int countOccurrence(String str, char ch) {
         char[] c = str.toCharArray();
         int count = 0;
 
@@ -15,6 +15,6 @@ public class MixedProblems {
     }
 
     public static void main(String[] args) {
-        System.out.println(countOccurence("helloworld", 'l'));
+        System.out.println(countOccurrence("helloworld", 'l'));
     }
 }
